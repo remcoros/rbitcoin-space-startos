@@ -2,18 +2,19 @@ import { sdk } from './sdk'
 import { i18n } from './i18n'
 import { apis } from 'rbitcoin-startos/startos/actions/apis'
 import { indexes } from 'rbitcoin-startos/startos/actions/indexes'
+import { nodePackageId } from './utils'
 
 export const dependencies = sdk.Dependencies.of().addDependency(
-  sdk.Dependency.required('rbitcoin', {
+  sdk.Dependency.required(nodePackageId, {
     description: i18n(
-      'Provides blocks, transactions, addresses, and the live mempool.',
+      'Provides Testnet5 blocks, transactions, addresses, and the live mempool.',
     ),
     metadata: {
-      title: 'rbitcoin',
+      title: 'rbitcoin Testnet5',
       icon: 'assets/rbitcoin.png',
     },
     kind: 'running',
-    versionRange: '>=0.9.2:0 <0.10.0:0',
+    versionRange: '>=0.10.0:0',
     healthChecks: ['rpc', 'electrum', 'esplora'],
   }).withInit(async (effects) => {
     const requiredApis = {
@@ -21,12 +22,12 @@ export const dependencies = sdk.Dependencies.of().addDependency(
       electrum_listen: true,
       esplora_listen: true,
     }
-    await sdk.action.createTask(effects, 'rbitcoin', apis, 'critical', {
+    await sdk.action.createTask(effects, nodePackageId, apis, 'critical', {
       input: { kind: 'partial', accept: [requiredApis], set: requiredApis },
       when: { condition: 'input-not-matches', once: false },
       reason: i18n('Enable RPC, Electrum, and Esplora for the explorer'),
     })
-    await sdk.action.createTask(effects, 'rbitcoin', indexes, 'critical', {
+    await sdk.action.createTask(effects, nodePackageId, indexes, 'critical', {
       input: {
         kind: 'partial',
         accept: [{ sh_index: true }],
@@ -34,7 +35,7 @@ export const dependencies = sdk.Dependencies.of().addDependency(
       },
       when: { condition: 'input-not-matches', once: false },
       reason: i18n(
-        'Enable the address-history index for explorer address pages',
+        'Enable the address history index for explorer address pages',
       ),
     })
   }),

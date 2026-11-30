@@ -1,20 +1,20 @@
 export const short = {
-  en_US: 'Explore mainnet through your rbitcoin node',
-  es_ES: 'Explora mainnet con tu nodo rbitcoin',
-  de_DE: 'Erkunde Mainnet mit deinem rbitcoin-Knoten',
-  pl_PL: 'Przeglądaj sieć główną przez swój węzeł rbitcoin',
-  fr_FR: 'Explorez mainnet avec votre nœud rbitcoin',
+  en_US: 'Explore Bitcoin Testnet5',
+  es_ES: 'Explora Bitcoin Testnet5',
+  de_DE: 'Erkunde Bitcoin Testnet5',
+  pl_PL: 'Przeglądaj Bitcoin Testnet5',
+  fr_FR: 'Explorez Bitcoin Testnet5',
 }
 
 export const long = {
   en_US:
-    'A mainnet block explorer with live mempool, projected blocks, mining statistics, and an optional Lightning graph. Uses the local rbitcoin service and its RPC cookie automatically.',
+    'Browse Bitcoin Testnet5 blocks, transactions, addresses, and the live mempool using your rbitcoin Testnet5 node. Testnet5 coins have no monetary value.',
   es_ES:
-    'Explorador de mainnet con mempool en vivo, bloques proyectados, estadísticas de minería y grafo Lightning opcional. Usa automáticamente el servicio local rbitcoin y su cookie RPC.',
+    'Consulta bloques, transacciones, direcciones y la mempool en vivo de Bitcoin Testnet5 con tu nodo rbitcoin Testnet5. Las monedas de Testnet5 no tienen valor monetario.',
   de_DE:
-    'Ein Mainnet-Blockexplorer mit aktuellem Mempool, voraussichtlichen Blöcken, Mining-Statistiken und optionalem Lightning-Graphen. Nutzt automatisch den lokalen rbitcoin-Dienst und dessen RPC-Cookie.',
+    'Sieh dir Blöcke, Transaktionen, Adressen und den aktuellen Mempool von Bitcoin Testnet5 über deinen rbitcoin-Testnet5-Knoten an. Testnet5-Coins haben keinen Geldwert.',
   pl_PL:
-    'Eksplorator sieci głównej z bieżącą pulą transakcji, przewidywanymi blokami, statystykami wydobycia i opcjonalnym grafem Lightning. Automatycznie korzysta z lokalnej usługi rbitcoin i jej pliku cookie RPC.',
+    'Przeglądaj bloki, transakcje, adresy i bieżącą pulę transakcji Bitcoin Testnet5 za pomocą węzła rbitcoin Testnet5. Monety Testnet5 nie mają wartości pieniężnej.',
   fr_FR:
-    'Explorateur mainnet avec mempool en direct, blocs prévus, statistiques de minage et graphe Lightning facultatif. Utilise automatiquement le service rbitcoin local et son cookie RPC.',
+    'Consultez les blocs, les transactions, les adresses et la mempool en direct de Bitcoin Testnet5 avec votre nœud rbitcoin Testnet5. Les pièces Testnet5 n’ont pas de valeur monétaire.',
 }

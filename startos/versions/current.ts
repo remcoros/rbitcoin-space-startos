@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.4.0:0',
+  version: '0.6.0:0',
   releaseNotes: {
     en_US:
-      'Update to rbitcoin.space 0.4.0 with redesigned mining, Lightning and mempool history pages, plus more detail on replaced transactions. Back up the explorer before updating. The database migration is one-way.',
+      'Requires rbitcoin Testnet5 0.10 or later. Adds API documentation, mempool cluster diagrams, and PSBT decoding. [Full release notes](https://github.com/smolcars/rbitcoin-space/releases/tag/v0.6.0)',
     es_ES:
-      'Actualiza a rbitcoin.space 0.4.0 con páginas renovadas de minería, Lightning e historial de la mempool, y más detalles sobre las transacciones reemplazadas. Haz una copia de seguridad del explorador antes de actualizar. La migración de la base de datos es irreversible.',
+      'Requiere rbitcoin Testnet5 0.10 o posterior. Añade documentación de la API, diagramas de clústeres de la mempool y decodificación de PSBT. [Notas completas](https://github.com/smolcars/rbitcoin-space/releases/tag/v0.6.0)',
     de_DE:
-      'Aktualisiert auf rbitcoin.space 0.4.0 mit neu gestalteten Seiten für Mining, Lightning und den Mempool-Verlauf sowie mehr Details zu ersetzten Transaktionen. Sichere den Explorer vor dem Update. Die Datenbankmigration ist unumkehrbar.',
+      'Erfordert rbitcoin Testnet5 0.10 oder neuer. Ergänzt API-Dokumentation, Mempool-Clusterdiagramme und PSBT-Decodierung. [Vollständige Versionshinweise](https://github.com/smolcars/rbitcoin-space/releases/tag/v0.6.0)',
     pl_PL:
-      'Aktualizacja do rbitcoin.space 0.4.0 obejmuje nowe widoki wydobycia, Lightning i historii mempoola oraz więcej szczegółów o zastąpionych transakcjach. Przed aktualizacją utwórz kopię zapasową eksploratora. Migracja bazy danych jest nieodwracalna.',
+      'Wymaga rbitcoin Testnet5 0.10 lub nowszego. Dodaje dokumentację API, diagramy klastrów mempoola i dekodowanie PSBT. [Pełne informacje o wydaniu](https://github.com/smolcars/rbitcoin-space/releases/tag/v0.6.0)',
     fr_FR:
-      'Met à jour vers rbitcoin.space 0.4.0 avec de nouvelles pages pour le minage, Lightning et l’historique du mempool, ainsi que plus de détails sur les transactions remplacées. Sauvegardez l’explorateur avant la mise à jour. La migration de la base de données est irréversible.',
+      'Nécessite rbitcoin Testnet5 0.10 ou une version ultérieure. Ajoute la documentation de l’API, des diagrammes de groupes de transactions du mempool et le décodage des PSBT. [Notes de version complètes](https://github.com/smolcars/rbitcoin-space/releases/tag/v0.6.0)',
   },
   migrations: { down: IMPOSSIBLE },
 })
