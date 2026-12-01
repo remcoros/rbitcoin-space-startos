@@ -6,7 +6,7 @@
 
 ## Getting set up
 
-1. Use your local **rbitcoin** service as the mainnet node. Complete the required configuration prompts for **Client APIs** and **Indexes**. They enable **JSON-RPC**, **Electrum server**, **Esplora REST API**, and the **Address history index**. Applying these node settings can restart rbitcoin and build its index.
+1. Use your local **rbitcoin** service version **0.10.0 or later** as the mainnet node. Complete the required configuration prompts for **Client APIs** and **Indexes**. They enable **JSON-RPC**, **Electrum server**, **Esplora REST API**, and the **Address history index**. Applying these node settings can restart rbitcoin and build its index.
 2. Generate RPC credentials in rbitcoin if you have not already done so. The explorer reads its RPC cookie automatically; you do not need to copy a password.
 3. Let rbitcoin finish synchronization and indexing. A pruned node may lack older blocks needed for complete explorer history.
 4. Open **Explorer**. It has no login. The initial block and mining history loads in the background; new data appears as the node supplies it.

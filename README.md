@@ -34,7 +34,7 @@ The unmodified upstream `ghcr.io/smolcars/rbitcoin-space` image supplies both th
 
 The `data` volume is mounted at `/data`. It contains `mainnet.sqlite` and its journal files, plus `lightning/mainnet/` when Lightning is enabled. The `startos` volume contains package preferences in `store.json`.
 
-The node's `main` volume is mounted read-only at `/mnt/rbitcoin`. Package JavaScript reads `datadir/rpc.cookie` through the mounted subcontainer rootfs. It passes the parsed credentials through environment variables; it never writes the cookie to an explorer volume or backup. Watching the directory-backed cookie read restarts the explorer when credentials change, including file replacement. The application user cannot traverse rbitcoin's owner-only data directory.
+The node's `public` volume is mounted read-only at `/mnt/rbitcoin`. The package supervisor reads the owner-only `.cookie` through the mounted subcontainer rootfs and passes the parsed credentials to the explorer through environment variables. The cookie stays out of explorer volumes and backups. Watching the directory-backed cookie read restarts the explorer when credentials change, including file replacement.
 
 ## File Models
 
@@ -42,7 +42,7 @@ The node's `main` volume is mounted read-only at `/mnt/rbitcoin`. Package JavaSc
 
 ## Dependencies
 
-The local `rbitcoin` service is required, with its RPC, Electrum, and Esplora health checks. The package resolves the `rpc`, `electrum`, and `esplora` hosts through their assigned plaintext bridge addresses, watching each separately. Missing bindings produce an actionable connection failure and heal when the bindings appear.
+The local `rbitcoin` service version 0.10.0 or later is required, with its RPC, Electrum, and Esplora health checks. The package resolves the `rpc`, `electrum`, and `esplora` hosts through their assigned plaintext bridge addresses, watching each separately. Missing bindings produce an actionable connection failure and heal when the bindings appear.
 
 The dependency initializer creates recurring critical configuration tasks for rbitcoin's exported `apis` and `indexes` actions. Partial input requirements enable RPC, Electrum, Esplora, and `sh_index`, preserving unrelated settings. These tasks are satisfied by the current action input and reappear on configuration drift. They require user action; the package does not invoke node actions or restart the node automatically. The ordinary dependency declaration displays warnings, while critical configuration tasks gate explorer startup. The provider owns RPC credential generation.
 
@@ -100,7 +100,7 @@ volumes:
   startos: package preferences
 file_models:
   - startos/store.json
-  - /mnt/rbitcoin/datadir/rpc.cookie (read-only dependency)
+  - /mnt/rbitcoin/.cookie (read-only dependency)
 startos_managed_env_vars:
   - LISTEN_ADDR
   - WEB_DIR

@@ -13,7 +13,7 @@ export const dependencies = sdk.Dependencies.of().addDependency(
       icon: 'assets/rbitcoin.png',
     },
     kind: 'running',
-    versionRange: '>=0.9.2:0 <0.10.0:0',
+    versionRange: '>=0.10.0:0',
     healthChecks: ['rpc', 'electrum', 'esplora'],
   }).withInit(async (effects) => {
     const requiredApis = {

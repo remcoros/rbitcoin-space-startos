@@ -1,9 +1,16 @@
-import { FileHelper, T } from '@start9labs/start-sdk'
+import { FileHelper } from '@start9labs/start-sdk'
+import type { manifest as nodeManifest } from 'rbitcoin-startos/startos/manifest'
 import * as fs from 'node:fs/promises'
 import { sdk } from './sdk'
 import { arkUrl } from './utils'
 import { i18n } from './i18n'
-import { nodePorts, cookieMountpoint, cookiePath, uiPort } from './utils'
+import {
+  nodePorts,
+  nodeRpcVolumeId,
+  cookieMountpoint,
+  cookiePath,
+  uiPort,
+} from './utils'
 import { storeJson } from './fileModels/store.json'
 import {
   checkNode,
@@ -66,9 +73,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
         mountpoint: '/data',
         readonly: false,
       })
-      .mountDependency<T.SDKManifest>({
+      .mountDependency<typeof nodeManifest>({
         dependencyId: 'rbitcoin',
-        volumeId: 'main',
+        volumeId: nodeRpcVolumeId,
         subpath: null,
         mountpoint: cookieMountpoint,
         readonly: true,
