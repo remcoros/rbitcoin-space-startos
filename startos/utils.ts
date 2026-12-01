@@ -1,7 +1,12 @@
+import { rpcCookieName } from 'rbitcoin-startos/startos/utils'
+
 export const uiPort = 8080
-export { ports as nodePorts } from 'rbitcoin-startos/startos/utils'
+export {
+  ports as nodePorts,
+  rpcVolumeId as nodeRpcVolumeId,
+} from 'rbitcoin-startos/startos/utils'
 export const cookieMountpoint = '/mnt/rbitcoin'
-export const cookiePath = `${cookieMountpoint}/datadir/rpc.cookie`
+export const cookiePath = `${cookieMountpoint}/${rpcCookieName}`
 
 export const arkPublicUrls = {
   bark: 'https://ark.second.tech',

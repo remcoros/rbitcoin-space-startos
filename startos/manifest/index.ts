@@ -13,7 +13,10 @@ export const manifest = setupManifest({
   volumes: ['data', 'startos'],
   images: {
     explorer: {
-      source: { dockerTag: 'ghcr.io/smolcars/rbitcoin-space:0.5.0' },
+      source: {
+        dockerTag:
+          'ghcr.io/smolcars/rbitcoin-space:0.6.0@sha256:4798b3bb176a08294b53559254b522811b805892d583b028ea28b9b4527cd239',
+      },
       arch: ['x86_64', 'aarch64'],
     },
   },
