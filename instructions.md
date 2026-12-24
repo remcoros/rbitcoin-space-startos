@@ -1,5 +1,7 @@
 ## Open the Testnet5 explorer
 
+This release requires StartOS **0.4.3 or later**.
+
 1. Complete the setup tasks in **rbitcoin Testnet5**. Enable RPC, Electrum,
    and Esplora in **Client APIs**, and turn on **Address history index** in
    **Indexes**. Generate RPC credentials there if prompted.
@@ -11,6 +13,12 @@
 Use **Decoder** to inspect a raw transaction or a PSBT before signing. To
 broadcast a signed transaction, use your Testnet5 wallet.
 
+## Backups
+
+Back up the explorer before updating. The database migration is one-way. To
+return to an earlier release, restore a separate Testnet5 backup from before
+the update using the matching package version.
+
 ## Documentation
 
-- [rbitcoin.space API](https://github.com/smolcars/rbitcoin-space/blob/HEAD/docs/API.md) for programmatic lookups.
+- [rbitcoin.space API](https://github.com/smolcars/rbitcoin-space/blob/v0.7.0/docs/API.md) — Programmatic lookups.
