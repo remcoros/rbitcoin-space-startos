@@ -7,26 +7,32 @@
 This sibling of the mainnet package runs the upstream rbitcoin.space image
 against the standalone **rbitcoin Testnet5** node on the same StartOS server.
 The explorer runs as a separate service with its own storage and web address.
+This release requires StartOS **0.4.3 or later**.
 
 ## Image and storage
 
-The manifest pins the upstream `0.6.0` release. The OCI index digest is
-`sha256:4798b3bb176a08294b53559254b522811b805892d583b028ea28b9b4527cd239`.
+The manifest pins the upstream `0.7.0` release. The OCI index digest is
+`sha256:1dc01132674cabf6406848eb2fa3ca0e57dcaff2e807746fdab66dfe3fd50bb7`.
 Both x86_64 and aarch64 images use revision
-`bbbc6fe9feb8d81c2b8f13bf2dff4f05bd593233` and run the frontend and API as UID/GID
+`b15e3e57b880b0652c7749fa0a2f589edcf41d61` and run the frontend and API as UID/GID
 65532.
+
+The application code is MIT-licensed. The image embeds DB-IP Lite data under
+CC BY 4.0 and includes its attribution at
+`/usr/share/doc/rbitcoin-space/DB-IP.md`. [IP Geolocation by DB-IP](https://db-ip.com/)
 
 Package ID `rbitcoin-space-testnet5` owns volume `testnet5-data`, mounted at
 `/data`; its SQLite file is `/data/testnet5.sqlite`. The package sets the
-volume owner and permissions before launch and backs up that volume. Use a
-Testnet5 backup when restoring it. The image applies SQLite migrations when
-it opens the history database. Keep a pre-upgrade backup if you may need to
-return to the previous image. A fresh explorer can rebuild derived history
+volume owner and permissions before launch and backs up that volume. The
+image applies one-way SQLite migrations at startup. Keep a separate Testnet5
+backup from before updating so subsequent backups do not replace the recovery
+point. To return to an earlier release, restore the pre-update backup with
+the matching package version. A fresh explorer can rebuild derived history
 from the node.
 
 ## Node contract
 
-The required running service is `rbitcoin-testnet5`, StartOS version
+The required running service is `rbitcoin-testnet5`, package version
 `>=0.10.0:0`, with health check IDs `rpc`, `electrum`, and `esplora`.
 
 | Host ID and interface ID | Node internal port | Protocol on bridge |
@@ -58,6 +64,8 @@ The only network variables passed to the image are `TESTNET5_RPC_HOST`,
 `TESTNET5_ELECTRUM_ADDR`, and `TESTNET5_ESPLORA_URL`. The mempool tracker uses
 the upstream default. Lightning and Ark providers are left unset, and there
 are no explorer settings actions. MCP and Cloudflare Web Analytics are off.
+The package uses the upstream disabled defaults for public peer reports,
+address-book monitoring, and network crawling.
 
 ## Explorer interface and routes
 
@@ -69,6 +77,7 @@ assigned address in the Interfaces tab. The UI opens at `/testnet5/`.
 | Route | Purpose |
 | --- | --- |
 | `/testnet5/` | Testnet5 browser UI |
+| `/testnet5/tv` | Full-screen display |
 | `/testnet5/api/` | Esplora-compatible API, e.g. `/testnet5/api/blocks/tip/height` |
 | `/testnet5/app/ws`, `/testnet5/api/v1/ws` | Native and mempool.space-compatible WebSockets |
 | `/app/config`, `/assets/`, `/decode`, `/app/decode` | Shared frontend configuration, assets, and decoder |
@@ -134,13 +143,13 @@ own timelines.
    rate-limit behavior through the final proxy, and confirm mainnet still
    opens at its own address.
 
-Upstream references are [configuration](https://github.com/smolcars/rbitcoin-space/blob/v0.6.0/docs/CONFIG.md),
-[API](https://github.com/smolcars/rbitcoin-space/blob/v0.6.0/docs/API.md), and
-[WebSocket](https://github.com/smolcars/rbitcoin-space/blob/v0.6.0/docs/WS.md).
+Upstream references are [configuration](https://github.com/smolcars/rbitcoin-space/blob/v0.7.0/docs/CONFIG.md),
+[API](https://github.com/smolcars/rbitcoin-space/blob/v0.7.0/docs/API.md), and
+[WebSocket](https://github.com/smolcars/rbitcoin-space/blob/v0.7.0/docs/WS.md).
 
 ## Releases
 
 Push the `testnet5` branch before tagging a release. Tag the release commit on
 that branch with a signed tag ending in `-testnet5`, such as
-`v0.6.0_0-testnet5` for package version `0.6.0:0`. The GitHub Release workflow
+`v0.7.0_0-testnet5` for package version `0.7.0:0`. The GitHub Release workflow
 verifies that the tagged commit is on `origin/testnet5` and builds from the tag.

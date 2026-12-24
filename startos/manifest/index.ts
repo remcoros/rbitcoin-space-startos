@@ -4,7 +4,7 @@ import { long, short } from './i18n'
 export const manifest = setupManifest({
   id: 'rbitcoin-space-testnet5',
   title: 'rbitcoin.space Testnet5',
-  license: 'MIT',
+  license: 'MIT AND CC-BY-4.0',
   packageRepo: 'https://github.com/remcoros/rbitcoin-space-startos',
   upstreamRepo: 'https://github.com/smolcars/rbitcoin-space',
   donationUrl: null,
@@ -15,7 +15,7 @@ export const manifest = setupManifest({
     explorer: {
       source: {
         dockerTag:
-          'ghcr.io/smolcars/rbitcoin-space:0.6.0@sha256:4798b3bb176a08294b53559254b522811b805892d583b028ea28b9b4527cd239',
+          'ghcr.io/smolcars/rbitcoin-space:0.7.0@sha256:1dc01132674cabf6406848eb2fa3ca0e57dcaff2e807746fdab66dfe3fd50bb7',
       },
       arch: ['x86_64', 'aarch64'],
     },

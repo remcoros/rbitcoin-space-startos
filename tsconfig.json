@@ -1,4 +1,13 @@
 {
   "extends": "@start9labs/start-sdk/tsconfig.base.json",
-  "include": ["startos/**/*.ts", "node_modules/**/startos"]
+  "include": [
+    "startos/**/*.ts",
+    "node_modules/rbitcoin-startos/startos/actions/apis.ts",
+    "node_modules/rbitcoin-startos/startos/actions/indexes.ts",
+    "node_modules/rbitcoin-startos/startos/fileModels/**/*.ts",
+    "node_modules/rbitcoin-startos/startos/i18n/**/*.ts",
+    "node_modules/rbitcoin-startos/startos/manifest/**/*.ts",
+    "node_modules/rbitcoin-startos/startos/sdk.ts",
+    "node_modules/rbitcoin-startos/startos/utils.ts"
+  ]
 }

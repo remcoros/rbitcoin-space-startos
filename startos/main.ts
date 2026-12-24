@@ -71,7 +71,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     { imageId: 'explorer' },
     sdk.Mounts.of()
       .mountVolume({
-        volumeId: 'testnet5-data',
+        volume: sdk.volumes['testnet5-data'],
         subpath: null,
         mountpoint: '/data',
         readonly: false,
