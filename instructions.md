@@ -2,9 +2,11 @@
 
 ## Documentation
 
-- [Upstream documentation](https://github.com/smolcars/rbitcoin-space/tree/master/docs) — explorer features, API, configuration, storage, and Lightning behavior.
+- [Upstream documentation](https://github.com/smolcars/rbitcoin-space/tree/v0.7.0/docs) — Explorer features, API, configuration, storage, and Lightning behavior.
 
 ## Getting set up
+
+This release requires StartOS **0.4.3 or later**.
 
 1. Use your local **rbitcoin** service version **0.10.0 or later** as the mainnet node. Complete the required configuration prompts for **Client APIs** and **Indexes**. They enable **JSON-RPC**, **Electrum server**, **Esplora REST API**, and the **Address history index**. Applying these node settings can restart rbitcoin and build its index.
 2. Generate RPC credentials in rbitcoin if you have not already done so. The explorer reads its RPC cookie automatically; you do not need to copy a password.
@@ -33,8 +35,9 @@ The selected operator receives your lookup requests and sees your explorer’s o
 
 Explorer backups preserve its observed history, preferences, and any Lightning identity and graph. Keep the rbitcoin service and its credentials available separately.
 
-To return to an earlier version after a database migration, restore a backup from
-before the update using the matching package version.
+Back up the explorer before updating. The database migration is one-way. To
+return to an earlier release, restore a separate backup from before the update
+using the matching package version.
 
 ## Missing data or connection errors
 
