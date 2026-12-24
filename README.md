@@ -10,6 +10,7 @@
 > Documentation section of `instructions.md` for links.
 
 [rbitcoin.space](https://github.com/smolcars/rbitcoin-space) explores the chain and mempool supplied by rbitcoin.
+This release requires StartOS **0.4.3 or later**.
 
 ## Table of Contents
 
@@ -30,6 +31,8 @@
 
 The unmodified upstream `ghcr.io/smolcars/rbitcoin-space` image supplies both the Rust server and built frontend for x86_64 and aarch64. The `explorer` subcontainer uses its entrypoint as uid/gid 65532. The package creates and assigns ownership of the writable data directory before launch. It listens on IPv6 and IPv4 through an IPv6 wildcard socket.
 
+The application code is MIT-licensed. The image embeds DB-IP Lite data under CC BY 4.0 and includes its attribution at `/usr/share/doc/rbitcoin-space/DB-IP.md`. [IP Geolocation by DB-IP](https://db-ip.com/)
+
 ## Volume and Data Layout
 
 The `data` volume is mounted at `/data`. It contains `mainnet.sqlite` and its journal files, plus `lightning/mainnet/` when Lightning is enabled. The `startos` volume contains package preferences in `store.json`.
@@ -49,6 +52,8 @@ The dependency initializer creates recurring critical configuration tasks for rb
 ## Network Access and Interfaces
 
 The Explorer UI and Esplora-compatible API share HTTP port 8080 with StartOS TLS termination. WebSocket paths share that interface. The upstream explorer is unauthenticated and permits transaction broadcasting. Only publish it where that access is intended.
+
+The package uses the upstream disabled defaults for public peer reports, address-book monitoring, and network crawling. The full-screen display is served at `/tv`.
 
 The package preserves Host and Origin at the proxy. StartOS replaces client-supplied forwarded headers and inserts `X-Forwarded-For`; the explorer trusts that header only from the bridge gateway returned by `sdk.getOsIp`. Per-client request and WebSocket quotas therefore use the forwarded client address. Visitors behind the same NAT or upstream tunnel may still share an address. Request logging records failures only and omits client addresses; Cloudflare analytics is disabled.
 
@@ -78,9 +83,10 @@ Storage reports failures for an unopenable database, failed writes, a chain mism
 
 ## Backups and Restore
 
-The application applies SQLite migrations on startup. An older application cannot
-open a database migrated by a newer version; rollback requires a backup from before
-the migration and the matching earlier package.
+The application applies one-way SQLite migrations at startup. Keep a separate
+backup from before updating so subsequent backups do not replace the recovery
+point. To return to an earlier release, restore the pre-update backup with the
+matching package version.
 
 Both owned volumes are backed up while the service is stopped. This preserves SQLite, observed history, Lightning identity and graph, and preferences. The node mount is excluded. Restoring requires the separate rbitcoin service; the restored explorer reads its current cookie and addresses instead of restoring old credentials. Removing the data volume loses observations that a later chain backfill cannot reconstruct, such as old mempool replacements.
 
